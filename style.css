@@ -1,0 +1,238 @@
+:root {
+    --background: #f4f0e7;
+    --paper: #fffcf5;
+    --green: #244b3e;
+    --green-hover: #17372d;
+    --text: #283c33;
+    --muted: #5b685e;
+    --border: #d7d8c9;
+    --done-bg: #eef2e8;
+    --accent: #ead68c;
+    --danger: #a32d20;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 48px 16px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.app {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--paper);
+}
+
+/* Header */
+.small-title {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.summary {
+    margin: 0 0 24px;
+    color: var(--muted);
+}
+
+/* Form */
+.task-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.input-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.input-row input:focus {
+    border-color: var(--green);
+    outline: 2px solid var(--accent);
+}
+
+.input-row input.input-error {
+    border-color: var(--danger);
+}
+
+.input-row button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--green);
+    color: var(--paper);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 200ms ease;
+}
+
+.input-row button:hover {
+    background: var(--green-hover);
+}
+
+.form-message {
+    min-height: 1.5em;
+    margin: 6px 0 16px;
+    color: var(--danger);
+    font-size: 0.9rem;
+}
+
+/* Filter buttons */
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filter-button {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.filter-button:hover {
+    border-color: var(--green);
+}
+
+.filter-button.active {
+    border-color: var(--green);
+    background: var(--green);
+    color: var(--paper);
+}
+
+/* Task list */
+.task-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--paper);
+}
+
+.task-check {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+.task-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.task.done {
+    background: var(--done-bg);
+}
+
+.task.done .task-text {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.delete-button {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: var(--danger);
+    color: var(--paper);
+}
+
+.empty-message {
+    margin: 0;
+    padding: 32px 16px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Footer */
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.app-footer p {
+    margin: 0;
+}
+
+.text-button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--green);
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.text-button:disabled {
+    color: var(--muted);
+    text-decoration: none;
+    cursor: default;
+}
